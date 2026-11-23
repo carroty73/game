@@ -128,17 +128,9 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:24px;border-top
 </main>
 
 <footer>
-  <div id="visitors" hidden>방문자 오늘 <b id="v-today">-</b> · 전체 <b id="v-total">-</b></div>
+  <div id="visitors" data-counter="game" data-url="https://app.carroty.com/count">방문자 오늘 <b data-today>-</b> · 전체 <b data-total>-</b></div>
   © 2026 Carroty · app.carroty.com
 </footer>
-<script>
-/* 방문자 카운터: 같은 방문자는 하루에 한 번만 센다. 카운터 서버가 없는 주소(app.carroty.com/games/)에서는 숨긴다. */
-fetch("/count", {method: "POST"}).then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-  .then(function (d) {
-    document.getElementById("v-today").textContent = d.today.toLocaleString();
-    document.getElementById("v-total").textContent = d.total.toLocaleString();
-    document.getElementById("visitors").hidden = false;
-  }).catch(function () {});
-</script>
+<script src="https://app.carroty.com/web_common/counter/counter.js?v=1"></script>
 </body>
 </html>
