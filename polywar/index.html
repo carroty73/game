@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polywar</title>
+<style>
+body{margin:0;background:#e9fbd0;color:#2d3a1c;font-family:sans-serif;padding:12px}
+#wrap{max-width:420px;margin:auto}
+canvas{width:100%;display:block;background:#b8f070}
+.bar{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap;align-items:center}
+button{background:#3c4043;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer}
+button.on{background:#1e6bff}
+#info{text-align:center;font-size:13px}
+</style></head><body><div id="wrap">
+<canvas id="c" width="400" height="700"></canvas>
+<div class="bar"><button id="restart">다시 시작</button><button class="sp on" data-s="1">x1</button><button class="sp" data-s="2">x2</button><button class="sp" data-s="4">x4</button></div>
+<div id="info"></div></div>
+<script>
+const W=400,H=700;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const RED='#ff0a0a',BLUE='#0044ff';
+const WALLS=[[30,335,140,30],[230,335,140,30],[70,240,60,20],[270,240,60,20],[70,440,60,20],[270,440,60,20],[185,255,30,30],[185,415,30,30]];
+const T={
+ inf:{hp:30,dmg:5,cd:.6,rng:16,spd:42,r:9},
+ tank:{hp:90,dmg:3,cd:.7,rng:16,spd:30,r:9},
+ arc:{hp:16,dmg:6,cd:1.6,rng:130,spd:34,r:9}
+};
+let units,arrows,speed=1,over=false,time=0;
+function hitWall(x,y,r){for(const [a,b,w,h] of WALLS){const nx=Math.max(a,Math.min(x,a+w)),ny=Math.max(b,Math.min(y,b+h));if((x-nx)**2+(y-ny)**2<r*r)return [a,b,w,h];}return null}
+function init(){
+ units=[];arrows=[];over=false;time=0;
+ const xs=[...Array(10)].map((_,i)=>45+34*i);
+ const mk=(team,type,x,y)=>units.push({team,type,x,y,hp:T[type].hp,cd:Math.random()*T[type].cd,side:Math.random()<.5?-1:1,dead:0});
+ for(const x of xs){
+  mk(0,'arc',x,40);for(const y of[68,96,124])mk(0,'inf',x,y);mk(0,'tank',x,152);
+  mk(1,'arc',x,660);for(const y of[632,604,576])mk(1,'inf',x,y);mk(1,'tank',x,548);
+ }
+}
+function nearest(u){let b=null,bd=1e9;for(const e of units){if(e.team===u.team||e.hp<=0)continue;const d=(e.x-u.x)**2+(e.y-u.y)**2;if(d<bd){bd=d;b=e}}return b?[b,Math.sqrt(bd)]:null}
+function tryMove(u,dx,dy){
+ const r=T[u.type].r;
+ if(!hitWall(u.x+dx,u.y+dy,r)){u.x+=dx;u.y+=dy;return true}
+ if(!hitWall(u.x+dx,u.y,r)){u.x+=dx;return true}
+ if(!hitWall(u.x,u.y+dy,r)){u.y+=dy;return true}
+ return false;
+}
+function update(dt){
+ if(over)return;
+ time+=dt;
+ for(let i=units.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[units[i],units[j]]=[units[j],units[i]]}
+ for(const u of units){
+  const t=T[u.type];u.cd-=dt;if(u.fl>0)u.fl=Math.max(0,u.fl-dt/.28);
+  const n=nearest(u);if(!n)continue;
+  const [e,d]=n;
+  const ux=(e.x-u.x)/(d||1),uy=(e.y-u.y)/(d||1);
+  if(d<=t.rng){
+   if(u.cd<=0){
+    u.cd=t.cd;
+    if(u.type==='arc'){const a0=Math.atan2(e.y-u.y,e.x-u.x),a=a0+(Math.random()-.5)*.12;u.aim=a0;u.fl=1;arrows.push({team:u.team,x:u.x,y:u.y,vx:Math.cos(a)*280,vy:Math.sin(a)*280,life:1})}
+    else e.hp-=t.dmg;
+   }
+  } else {
+   const s=t.spd*dt;
+   if(!tryMove(u,ux*s,uy*s)){
+    const w=hitWall(u.x+ux*s,u.y+uy*s,t.r)||hitWall(u.x,u.y+uy*s,t.r)||hitWall(u.x+ux*s,u.y,t.r);
+    let dir=u.side;if(w){const cx=w[0]+w[2]/2;dir=Math.abs(u.x-cx)>3?Math.sign(u.x-cx):u.side;if(w[2]>100)dir=Math.sign(200-u.x)||u.side}
+    tryMove(u,dir*s,0);
+   }
+  }
+ }
+ // separation
+ for(let i=0;i<units.length;i++){const a=units[i];if(a.hp<=0)continue;
+  for(let j=i+1;j<units.length;j++){const b=units[j];if(b.hp<=0)continue;
+   const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,m=17;
+   if(d2<m*m&&d2>.0001){const d=Math.sqrt(d2),p=(m-d)/2*.5,nx=dx/d,ny=dy/d;
+    if(!hitWall(a.x-nx*p,a.y-ny*p,9)){a.x-=nx*p;a.y-=ny*p}
+    if(!hitWall(b.x+nx*p,b.y+ny*p,9)){b.x+=nx*p;b.y+=ny*p}}}}
+ // arrows
+ for(const a of arrows){
+  a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;
+  if(a.x<0||a.x>W||a.y<0||a.y>H)a.life=0;
+  for(const e of units){if(e.team===a.team||e.hp<=0)continue;
+   if((e.x-a.x)**2+(e.y-a.y)**2<64){e.hp-=T.arc.dmg;a.life=0;break}}
+ }
+ arrows=arrows.filter(a=>a.life>0);
+ for(const u of units)if(u.hp<=0)u.dead=1;
+ units=units.filter(u=>u.hp>0);
+ const r=units.filter(u=>u.team===0).length,b=units.filter(u=>u.team===1).length;
+ if(r===0||b===0)over=true;
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#b8f070';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#94d44a';ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#3c4043';for(const [a,b,w,h] of WALLS)ctx.fillRect(a,b,w,h);
+ for(const u of units){
+  ctx.fillStyle=u.team?BLUE:RED;
+  const x=u.x,y=u.y;
+  if(u.type==='arc'){const f=u.fl||0,k=Math.sin(f*Math.PI);ctx.beginPath();ctx.ellipse(x,y,9*(1-.22*k),9*(1+.18*k),(u.aim||0),0,7);ctx.fill()}
+  else if(u.type==='tank')ctx.fillRect(x-8,y-8,16,16);
+  else{const s=u.team?-1:1;ctx.beginPath();ctx.moveTo(x,y+s*12);ctx.lineTo(x-10,y-s*8);ctx.lineTo(x+10,y-s*8);ctx.closePath();ctx.fill()}
+  const m=T[u.type].hp;if(u.hp<m){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(x-8,y-14,16,2);ctx.fillStyle='#fff';ctx.fillRect(x-8,y-14,16*u.hp/m,2)}
+ }
+ for(const a of arrows){const l=Math.hypot(a.vx,a.vy),ex=a.vx/l*10,ey=a.vy/l*10;
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x-ex,a.y-ey);ctx.stroke();
+  ctx.lineWidth=1.6;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x-ex,a.y-ey);ctx.stroke()}
+ const r=units.filter(u=>u.team===0).length,b=units.filter(u=>u.team===1).length;
+ document.getElementById('info').textContent=over?(r?'빨강 승리':b?'파랑 승리':'무승부')+' (남은 병력 빨강 '+r+' / 파랑 '+b+')':'빨강 '+r+' / 파랑 '+b;
+ if(over){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,H/2-34,W,68);ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText(r?'빨강 승리':'파랑 승리',W/2,H/2+10)}
+}
+let last=0;
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;for(let i=0;i<speed;i++)update(dt);draw();requestAnimationFrame(loop)}
+if(typeof document!=='undefined'&&document.getElementById('restart')){
+ document.getElementById('restart').onclick=init;
+ document.querySelectorAll('.sp').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.sp').forEach(x=>x.classList.toggle('on',x===b))});
+}
+init();
+if(typeof requestAnimationFrame!=='undefined'&&!globalThis.__TEST)requestAnimationFrame(loop);
+</script></body></html>
