@@ -1,0 +1,15 @@
+{
+  "defaults": {
+    "base_url": "https://game.carroty.com/games/polywar",
+    "site_name": "Polywar",
+    "locale": "ko_KR",
+    "color": "#b8f070"
+  },
+  "pages": {
+    "/": {
+      "title": "Polywar - 삼각형 전투 시뮬레이션",
+      "description": "삼각형 보병, 네모 탱커, 원 궁수가 성벽을 사이에 두고 싸우는 자동 전투 시뮬레이션",
+      "image": "assets/img/og/og.png"
+    }
+  }
+}
