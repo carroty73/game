@@ -30,6 +30,11 @@ a.thumb:hover .play,a.thumb:focus-visible .play{opacity:1}
 @media (hover:none){.play{opacity:0}}
 .thumb.galaga{background:linear-gradient(#050316,#1b1060)}
 .thumb.polywar{background:#b8f070}
+.thumb.xev{background:linear-gradient(#0b2a14,#1f5a2e)}
+.thumb.mine{background:linear-gradient(#2b2f4a,#3d4470)}
+.thumb.sort{background:linear-gradient(#2a1740,#4a2a7a)}
+.thumb svg{position:absolute;inset:0}
+.thumb.common{background:linear-gradient(#1b1535,#3a2a8a)}
 .thumb.tarot{background:radial-gradient(ellipse at 50% 30%,#4a2a7a,#1a0f35 75%)}
 .thumb.tetris{background:linear-gradient(#06222e,#0b4a5e)}
 .sprite{width:64px;height:64px;background-repeat:no-repeat;image-rendering:pixelated;position:absolute}
@@ -71,41 +76,20 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:24px;border-top
   <div class="grid">
 
     <article class="card">
-      <a class="thumb galaga" href="../galaga/web/" title="브라우저에서 플레이" aria-label="갤러그를 브라우저에서 플레이">
-        <span class="badge">앱 제공</span>
-        <div class="sprite zako z1"></div><div class="sprite zako z2"></div><div class="sprite zako z3"></div>
-        <div class="sprite fighter"></div>
-        <span class="play">▶ 브라우저에서 플레이</span>
-      </a>
-      <div class="body">
-        <h3>갤러그</h3>
-        <p>쏟아지는 적을 쓰러뜨리고, 떨어지는 사탕으로 기체를 강화하는 우주 슈팅 게임입니다.</p>
-        <div class="tags"><span>슈팅</span><span>아케이드</span><span>안드로이드</span></div>
-        <div class="keys">화면을 누르는 곳으로 이동 · 자동 발사</div>
-        <a class="btn" href="../galaga/galaga.apk" download>앱 다운로드 (안드로이드)</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <a class="thumb polywar" href="/games/polywar/" title="브라우저에서 보기" aria-label="Polywar를 브라우저에서 보기">
-        <span class="badge">시안</span>
+      <div class="thumb common">
+        <span class="badge">공통</span>
         <svg viewBox="0 0 200 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect x="30" y="86" width="55" height="9" fill="#3c4043"/><rect x="115" y="86" width="55" height="9" fill="#3c4043"/>
-          <g fill="#ff0a0a"><circle cx="50" cy="18" r="5"/><circle cx="80" cy="18" r="5"/><circle cx="110" cy="18" r="5"/><circle cx="140" cy="18" r="5"/>
-            <polygon points="50,42 44,30 56,30"/><polygon points="80,42 74,30 86,30"/><polygon points="110,42 104,30 116,30"/><polygon points="140,42 134,30 146,30"/>
-            <rect x="46" y="56" width="9" height="9"/><rect x="76" y="56" width="9" height="9"/><rect x="106" y="56" width="9" height="9"/><rect x="136" y="56" width="9" height="9"/></g>
-          <g fill="#0044ff"><circle cx="50" cy="162" r="5"/><circle cx="80" cy="162" r="5"/><circle cx="110" cy="162" r="5"/><circle cx="140" cy="162" r="5"/>
-            <polygon points="50,138 44,150 56,150"/><polygon points="80,138 74,150 86,150"/><polygon points="110,138 104,150 116,150"/><polygon points="140,138 134,150 146,150"/>
-            <rect x="46" y="116" width="9" height="9"/><rect x="76" y="116" width="9" height="9"/><rect x="106" y="116" width="9" height="9"/><rect x="136" y="116" width="9" height="9"/></g>
+          <g fill="#7c5cff"><rect x="40" y="96" width="36" height="36" rx="5"/><rect x="82" y="96" width="36" height="36" rx="5"/><rect x="124" y="96" width="36" height="36" rx="5"/></g>
+          <g fill="#ff5c9a"><rect x="61" y="54" width="36" height="36" rx="5"/><rect x="103" y="54" width="36" height="36" rx="5"/></g>
+          <rect x="82" y="12" width="36" height="36" rx="5" fill="#ffd24a"/>
         </svg>
-        <span class="play">▶ 브라우저에서 보기</span>
-      </a>
+      </div>
       <div class="body">
-        <h3>Polywar</h3>
-        <p>삼각형 보병, 네모 탱커, 원 궁수가 성벽을 사이에 두고 싸우는 자동 전투 시뮬레이션입니다.</p>
-        <div class="tags"><span>전략</span><span>시뮬레이션</span><span>웹</span></div>
-        <div class="keys">자동 전투 · 속도 x1, x2, x4 · 다시 시작</div>
-        <a class="btn" href="/games/polywar/">브라우저에서 보기</a>
+        <h3>게임 공통</h3>
+        <p>모든 게임이 함께 쓰는 라이브러리와 공용 기능을 모아 둔 곳입니다. 게임은 아니지만 모든 게임의 바탕입니다.</p>
+        <div class="tags"><span>라이브러리</span><span>공통</span></div>
+        <div class="keys">게임 개발용 공용 모듈</div>
+        <span class="btn off">내부 모듈</span>
       </div>
     </article>
 
@@ -135,6 +119,22 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:24px;border-top
     </article>
 
     <article class="card">
+      <a class="thumb galaga" href="../galaga/web/" title="브라우저에서 플레이" aria-label="갤러그를 브라우저에서 플레이">
+        <span class="badge">앱 제공</span>
+        <div class="sprite zako z1"></div><div class="sprite zako z2"></div><div class="sprite zako z3"></div>
+        <div class="sprite fighter"></div>
+        <span class="play">▶ 브라우저에서 플레이</span>
+      </a>
+      <div class="body">
+        <h3>갤러그</h3>
+        <p>쏟아지는 적을 쓰러뜨리고, 떨어지는 사탕으로 기체를 강화하는 우주 슈팅 게임입니다.</p>
+        <div class="tags"><span>슈팅</span><span>아케이드</span><span>안드로이드</span></div>
+        <div class="keys">화면을 누르는 곳으로 이동 · 자동 발사</div>
+        <a class="btn" href="../galaga/galaga.apk" download>앱 다운로드 (안드로이드)</a>
+      </div>
+    </article>
+
+    <article class="card">
       <div class="thumb tarot">
         <span class="badge soon">준비 중</span>
         <div class="tcard l">☾</div><div class="tcard r">☀</div><div class="tcard c">★</div>
@@ -145,6 +145,74 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:24px;border-top
         <div class="tags"><span>타로</span><span>운세</span><span>안드로이드</span></div>
         <div class="keys">곧 공개됩니다</div>
         <span class="btn off">준비 중</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb xev">
+        <span class="badge soon">준비 중</span>
+        <svg viewBox="0 0 200 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="#ccc"><polygon points="60,40 70,60 50,60"/><polygon points="100,22 110,42 90,42"/><polygon points="140,44 150,64 130,64"/></g>
+          <g fill="#7cff9a"><polygon points="100,150 112,172 88,172"/></g><rect x="98" y="120" width="4" height="22" fill="#ffe27a"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>제비우스</h3>
+        <p>위에서 날아오는 적과 지상 목표물을 공중과 지상 공격으로 물리치는 고전 슈팅 게임입니다.</p>
+        <div class="tags"><span>슈팅</span><span>아케이드</span></div>
+        <div class="keys">곧 공개됩니다</div>
+        <span class="btn off">준비 중</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb mine">
+        <span class="badge soon">준비 중</span>
+        <svg viewBox="0 0 200 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="34" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="64" y="34" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="88" y="34" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="112" y="34" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="136" y="34" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="40" y="58" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="64" y="58" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="88" y="58" width="21" height="21" rx="3" fill="#ff5c5c"/><rect x="112" y="58" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="136" y="58" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="40" y="82" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="64" y="82" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="88" y="82" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="112" y="82" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="136" y="82" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="40" y="106" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="64" y="106" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="88" y="106" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="112" y="106" width="21" height="21" rx="3" fill="#8d93b8"/><rect x="136" y="106" width="21" height="21" rx="3" fill="#8d93b8"/></svg>
+      </div>
+      <div class="body">
+        <h3>지뢰 찾기</h3>
+        <p>숫자 힌트로 지뢰의 위치를 추리해 지뢰가 없는 칸을 모두 여는 고전 퍼즐 게임입니다.</p>
+        <div class="tags"><span>퍼즐</span></div>
+        <div class="keys">곧 공개됩니다</div>
+        <span class="btn off">준비 중</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb sort">
+        <span class="badge soon">준비 중</span>
+        <svg viewBox="0 0 200 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="46" y="40" width="34" height="110" rx="14" fill="none" stroke="#ffffff88" stroke-width="3"/><circle cx="63" cy="132" r="12" fill="#ff5c5c"/><circle cx="63" cy="102" r="12" fill="#4aa8ff"/><circle cx="63" cy="72" r="12" fill="#ffd24a"/><rect x="92" y="40" width="34" height="110" rx="14" fill="none" stroke="#ffffff88" stroke-width="3"/><circle cx="109" cy="132" r="12" fill="#4aa8ff"/><circle cx="109" cy="102" r="12" fill="#ffd24a"/><circle cx="109" cy="72" r="12" fill="#ff5c5c"/><rect x="138" y="40" width="34" height="110" rx="14" fill="none" stroke="#ffffff88" stroke-width="3"/><circle cx="155" cy="132" r="12" fill="#ffd24a"/><circle cx="155" cy="102" r="12" fill="#ff5c5c"/><circle cx="155" cy="72" r="12" fill="#4aa8ff"/></svg>
+      </div>
+      <div class="body">
+        <h3>정렬 게임</h3>
+        <p>섞인 색깔 공을 병에 옮겨 담아 같은 색끼리 모으는 퍼즐 게임입니다. (Ball Sort Puzzle)</p>
+        <div class="tags"><span>퍼즐</span></div>
+        <div class="keys">곧 공개됩니다</div>
+        <span class="btn off">준비 중</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb polywar" href="/games/polywar/" title="브라우저에서 보기" aria-label="Polywar를 브라우저에서 보기">
+        <span class="badge">시안</span>
+        <svg viewBox="0 0 200 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="30" y="86" width="55" height="9" fill="#3c4043"/><rect x="115" y="86" width="55" height="9" fill="#3c4043"/>
+          <g fill="#ff0a0a"><circle cx="50" cy="18" r="5"/><circle cx="80" cy="18" r="5"/><circle cx="110" cy="18" r="5"/><circle cx="140" cy="18" r="5"/>
+            <polygon points="50,42 44,30 56,30"/><polygon points="80,42 74,30 86,30"/><polygon points="110,42 104,30 116,30"/><polygon points="140,42 134,30 146,30"/>
+            <rect x="46" y="56" width="9" height="9"/><rect x="76" y="56" width="9" height="9"/><rect x="106" y="56" width="9" height="9"/><rect x="136" y="56" width="9" height="9"/></g>
+          <g fill="#0044ff"><circle cx="50" cy="162" r="5"/><circle cx="80" cy="162" r="5"/><circle cx="110" cy="162" r="5"/><circle cx="140" cy="162" r="5"/>
+            <polygon points="50,138 44,150 56,150"/><polygon points="80,138 74,150 86,150"/><polygon points="110,138 104,150 116,150"/><polygon points="140,138 134,150 146,150"/>
+            <rect x="46" y="116" width="9" height="9"/><rect x="76" y="116" width="9" height="9"/><rect x="106" y="116" width="9" height="9"/><rect x="136" y="116" width="9" height="9"/></g>
+        </svg>
+        <span class="play">▶ 브라우저에서 보기</span>
+      </a>
+      <div class="body">
+        <h3>Polywar</h3>
+        <p>삼각형 보병, 네모 탱커, 원 궁수가 성벽을 사이에 두고 싸우는 자동 전투 시뮬레이션입니다.</p>
+        <div class="tags"><span>전략</span><span>시뮬레이션</span><span>웹</span></div>
+        <div class="keys">자동 전투 · 속도 x1, x2, x4 · 다시 시작</div>
+        <a class="btn" href="/games/polywar/">브라우저에서 보기</a>
       </div>
     </article>
 
